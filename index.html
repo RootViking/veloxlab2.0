@@ -93,8 +93,9 @@
     <a class="dock-mark" href="#top" aria-label="VeloxLab"><img src="/assets/logo/veloxlab-icon.svg" alt="" width="22" height="22" /></a>
     <span class="dock-links">
       <a href="#work">Work</a>
-      <a href="#services">Services</a>
+      <a href="#services">Offer</a>
       <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </span>
     <a class="btn btn-gold dock-cta" data-config="calIntro" data-placeholder="P01" href="">Book a 15-min call</a>
@@ -102,8 +103,9 @@
   <div class="nav-sheet" id="nav-sheet" hidden>
     <nav aria-label="Mobile">
       <a href="#work">Work</a>
-      <a href="#services">Services</a>
+      <a href="#services">Offer</a>
       <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="lang glass" role="group" aria-label="Language">
@@ -144,83 +146,202 @@
       </div>
       <p class="reel-cap" data-placeholder="P19">The reel · cafés, restaurants, boutiques and more</p>
     </section>
-    <section class="work" id="work" data-scene="dust" aria-labelledby="work-title">
-      <div class="work-pin">
-        <div class="wrap work-head">
-          <h2 id="work-title">Selected <em>work</em></h2>
-          <p class="work-count" aria-live="polite">1 / 3</p>
-          <p class="work-cta"><button class="btn btn-glass glass glass--liquid reel-open" type="button" data-video="/assets/work/reel" data-caption="The reel · cafés, restaurants, boutiques and more"><span class="play-dot" aria-hidden="true"></span>See the full project</button></p>
+    <section class="work proof" id="work" data-scene="dust" aria-labelledby="work-title">
+      <div class="wrap section-head">
+        <p class="eyebrow">Spec work</p>
+        <h2 id="work-title" class="reveal-words">From phone photo <em>to finished ad.</em></h2>
+        <p class="lede">Drag the line. On the left, the kind of photo most businesses post. On the right, the ad we make from the same moment.</p>
+      </div>
+      <div class="wrap ba-grid">
+        <figure class="ba">
+          <div class="ba-media glass" style="--p: 0.5">
+            <div class="ba-stage">
+              <div class="ba-after">
+                <picture>
+                  <source srcset="/assets/work/cafe-brand-film.avif" type="image/avif" />
+                  <img src="/assets/work/cafe-brand-film.webp" alt="Barista pouring latte art in warm light" width="1100" height="1375" loading="lazy" decoding="async" />
+                </picture>
+                <video class="card-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+                  <source data-src="/assets/work/cafe-brand-film.webm" type="video/webm" />
+                  <source data-src="/assets/work/cafe-brand-film.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="ba-before">
+                <picture>
+                  <source srcset="/assets/work/cafe-before.avif" type="image/avif" />
+                  <img src="/assets/work/cafe-before.webp" alt="Phone photo of a barista pouring a latte behind a busy counter" width="1100" height="1375" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+            </div>
+            <span class="ba-tag ba-tag--before" aria-hidden="true">Phone photo</span>
+            <span class="ba-tag ba-tag--after" aria-hidden="true">Finished ad</span>
+            <span class="ba-handle" aria-hidden="true"><i></i></span>
+            <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare the phone photo and the finished ad · Spec · Café · Brand film" />
+          </div>
+          <figcaption><span class="card-n">01</span><span class="ba-cap">Spec · Café · Brand film</span><button class="ba-watch reel-open" type="button" data-video="/assets/work/cafe-brand-film" data-caption="Spec · Café · Brand film"><span class="play-dot" aria-hidden="true"></span>Watch the ad</button></figcaption>
+        </figure>
+        <figure class="ba">
+          <div class="ba-media glass" style="--p: 0.5">
+            <div class="ba-stage">
+              <div class="ba-after">
+                <picture>
+                  <source srcset="/assets/work/food-reel.avif" type="image/avif" />
+                  <img src="/assets/work/food-reel.webp" alt="Seared fish finished with a torch" width="1100" height="1375" loading="lazy" decoding="async" />
+                </picture>
+                <video class="card-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+                  <source data-src="/assets/work/food-reel.webm" type="video/webm" />
+                  <source data-src="/assets/work/food-reel.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="ba-before">
+                <picture>
+                  <source srcset="/assets/work/food-before.avif" type="image/avif" />
+                  <img src="/assets/work/food-before.webp" alt="Phone photo of a seared fish plate on a steel kitchen counter" width="1100" height="1375" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+            </div>
+            <span class="ba-tag ba-tag--before" aria-hidden="true">Phone photo</span>
+            <span class="ba-tag ba-tag--after" aria-hidden="true">Finished ad</span>
+            <span class="ba-handle" aria-hidden="true"><i></i></span>
+            <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare the phone photo and the finished ad · Spec · Restaurant · Food reel" />
+          </div>
+          <figcaption><span class="card-n">02</span><span class="ba-cap">Spec · Restaurant · Food reel</span><button class="ba-watch reel-open" type="button" data-video="/assets/work/food-reel" data-caption="Spec · Restaurant · Food reel"><span class="play-dot" aria-hidden="true"></span>Watch the ad</button></figcaption>
+        </figure>
+      </div>
+      <div class="wrap listing">
+        <div class="listing-media glass">
+          <picture>
+            <source srcset="/assets/work/listing-reveal.avif" type="image/avif" />
+            <img src="/assets/work/listing-reveal.webp" alt="Modern waterfront home on Biscayne Bay at blue hour, with a glowing infinity pool and a yacht at the dock" width="720" height="1280" loading="lazy" decoding="async" />
+          </picture>
+          <video class="card-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+            <source data-src="/assets/work/listing-reveal-loop.webm" type="video/webm" />
+            <source data-src="/assets/work/listing-reveal-loop.mp4" type="video/mp4" />
+          </video>
+          <button class="card-open" type="button" data-video="/assets/work/listing-reveal" data-caption="Spec · Real estate · Listing film" aria-label="Play: Spec · Real estate · Listing film"><span class="card-play glass glass--liquid" aria-hidden="true"><span class="play-dot"></span></span></button>
         </div>
-        <div class="work-track" tabindex="0" aria-label="Selected work">
-        <figure class="card" data-placeholder="P19">
-          <div class="card-media glass">
-            <picture>
-              <source srcset="/assets/work/cafe-brand-film.avif" type="image/avif" />
-              <img src="/assets/work/cafe-brand-film.webp" alt="Barista pouring latte art in warm light" width="1100" height="1375" loading="lazy" decoding="async" />
-            </picture>
-            <video class="card-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
-              <source data-src="/assets/work/cafe-brand-film.webm" type="video/webm" />
-              <source data-src="/assets/work/cafe-brand-film.mp4" type="video/mp4" />
-            </video>
-            <button class="card-open" type="button" data-video="/assets/work/cafe-brand-film" data-caption="Spec · Café · Brand film" aria-label="Play: Spec · Café · Brand film"><span class="card-play glass glass--liquid" aria-hidden="true"><span class="play-dot"></span></span></button>
-          </div>
-          <figcaption><span class="card-n">01</span>Spec · Café · Brand film</figcaption>
-        </figure>
-        <figure class="card" data-placeholder="P19">
-          <div class="card-media glass">
-            <picture>
-              <source srcset="/assets/work/food-reel.avif" type="image/avif" />
-              <img src="/assets/work/food-reel.webp" alt="Seared fish finished with a torch" width="1100" height="1375" loading="lazy" decoding="async" />
-            </picture>
-            <video class="card-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
-              <source data-src="/assets/work/food-reel.webm" type="video/webm" />
-              <source data-src="/assets/work/food-reel.mp4" type="video/mp4" />
-            </video>
-            <button class="card-open" type="button" data-video="/assets/work/food-reel" data-caption="Spec · Restaurant · Food reel" aria-label="Play: Spec · Restaurant · Food reel"><span class="card-play glass glass--liquid" aria-hidden="true"><span class="play-dot"></span></span></button>
-          </div>
-          <figcaption><span class="card-n">02</span>Spec · Restaurant · Food reel</figcaption>
-        </figure>
-        <figure class="card" data-placeholder="P19">
-          <div class="card-media glass">
-            <picture>
-              <source srcset="/assets/work/boutique-landing.avif" type="image/avif" />
-              <img src="/assets/work/boutique-landing.webp" alt="Boutique landing page on a laptop" width="1100" height="1375" loading="lazy" decoding="async" />
-            </picture>
-            <video class="card-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
-              <source data-src="/assets/work/boutique-landing.webm" type="video/webm" />
-              <source data-src="/assets/work/boutique-landing.mp4" type="video/mp4" />
-            </video>
-            <button class="card-open" type="button" data-video="/assets/work/boutique-landing" data-caption="Spec · Boutique · Social ad" aria-label="Play: Spec · Boutique · Social ad"><span class="card-play glass glass--liquid" aria-hidden="true"><span class="play-dot"></span></span></button>
-          </div>
-          <figcaption><span class="card-n">03</span>Spec · Boutique · Social ad</figcaption>
-        </figure>
+        <div class="listing-copy">
+          <p class="eyebrow">For realtors</p>
+          <h3>Listing films <em>that stop the scroll.</em></h3>
+          <p>Drone, interiors and a 3D reveal, cut into one vertical ad with the listing details on screen. In English, Spanish or both, ready for Instagram, TikTok and Reels.</p>
+          <ul class="bullets">
+          <li>Drone and walkthrough shots</li>
+          <li>A 3D reveal of the home</li>
+          <li>Listing details on screen</li>
+          <li>English and Spanish versions</li>
+          </ul>
+          <p class="listing-ctas"><button class="btn btn-glass glass glass--liquid reel-open" type="button" data-video="/assets/work/listing-reveal" data-caption="Spec · Real estate · Listing film"><span class="play-dot" aria-hidden="true"></span>Watch the listing film</button><a class="btn btn-gold" href="#spec-ad">Get a free spec ad for a listing</a></p>
+          <p class="listing-cap">Spec · Real estate · Listing film</p>
         </div>
       </div>
+      <div class="wrap ugc-head">
+        <h3>UGC ads <em>that feel like a friend’s post.</em></h3>
+        <p>Creator-style ads for products, gyms, brands and founders. Made to look native on Instagram, TikTok and Reels, in English, Spanish or both.</p>
+      </div>
+      <div class="ugc-track" tabindex="0" role="group" aria-label="UGC ads">
+        <figure class="ugc">
+          <div class="ugc-media glass">
+            <picture>
+              <source srcset="/assets/work/ugc-serum.avif" type="image/avif" />
+              <img src="/assets/work/ugc-serum.webp" alt="Creator holding a serum bottle and talking to her phone" width="720" height="1280" loading="lazy" decoding="async" />
+            </picture>
+            <video class="card-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+              <source data-src="/assets/work/ugc-serum.webm" type="video/webm" />
+              <source data-src="/assets/work/ugc-serum.mp4" type="video/mp4" />
+            </video>
+            <p class="ugc-hook"><span>I didn’t expect this serum to work this fast</span></p>
+            <button class="card-open" type="button" data-video="/assets/work/ugc-serum" data-caption="Spec · Skincare · UGC product ad" aria-label="Play: Spec · Skincare · UGC product ad"><span class="card-play glass glass--liquid" aria-hidden="true"><span class="play-dot"></span></span></button>
+          </div>
+          <figcaption><span class="card-n">03</span>Spec · Skincare · Product ad</figcaption>
+        </figure>
+        <figure class="ugc">
+          <div class="ugc-media glass">
+            <picture>
+              <source srcset="/assets/work/ugc-gym.avif" type="image/avif" />
+              <img src="/assets/work/ugc-gym.webp" alt="Gym member talking to his phone after a workout" width="720" height="1280" loading="lazy" decoding="async" />
+            </picture>
+            <video class="card-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+              <source data-src="/assets/work/ugc-gym.webm" type="video/webm" />
+              <source data-src="/assets/work/ugc-gym.mp4" type="video/mp4" />
+            </video>
+            <p class="ugc-hook"><span>Why I switched gyms after 6 years</span></p>
+            <button class="card-open" type="button" data-video="/assets/work/ugc-gym" data-caption="Spec · Gym · UGC testimonial" aria-label="Play: Spec · Gym · UGC testimonial"><span class="card-play glass glass--liquid" aria-hidden="true"><span class="play-dot"></span></span></button>
+          </div>
+          <figcaption><span class="card-n">04</span>Spec · Gym · Testimonial</figcaption>
+        </figure>
+        <figure class="ugc">
+          <div class="ugc-media glass">
+            <picture>
+              <source srcset="/assets/work/ugc-coffee.avif" type="image/avif" />
+              <img src="/assets/work/ugc-coffee.webp" alt="Hands unboxing a bag of coffee beans" width="720" height="1280" loading="lazy" decoding="async" />
+            </picture>
+            <video class="card-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+              <source data-src="/assets/work/ugc-coffee.webm" type="video/webm" />
+              <source data-src="/assets/work/ugc-coffee.mp4" type="video/mp4" />
+            </video>
+            <p class="ugc-hook"><span>Unboxing the coffee all of Miami is posting</span></p>
+            <button class="card-open" type="button" data-video="/assets/work/ugc-coffee" data-caption="Spec · Coffee brand · UGC unboxing" aria-label="Play: Spec · Coffee brand · UGC unboxing"><span class="card-play glass glass--liquid" aria-hidden="true"><span class="play-dot"></span></span></button>
+          </div>
+          <figcaption><span class="card-n">05</span>Spec · Coffee brand · Unboxing</figcaption>
+        </figure>
+        <figure class="ugc">
+          <div class="ugc-media glass">
+            <picture>
+              <source srcset="/assets/work/ugc-founder.avif" type="image/avif" />
+              <img src="/assets/work/ugc-founder.webp" alt="Ceramics studio owner talking to the camera at her workbench" width="720" height="1280" loading="lazy" decoding="async" />
+            </picture>
+            <video class="card-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+              <source data-src="/assets/work/ugc-founder.webm" type="video/webm" />
+              <source data-src="/assets/work/ugc-founder.mp4" type="video/mp4" />
+            </video>
+            <p class="ugc-hook"><span>I started this studio with one kiln and a garage</span></p>
+            <button class="card-open" type="button" data-video="/assets/work/ugc-founder" data-caption="Spec · Ceramics studio · UGC founder story" aria-label="Play: Spec · Ceramics studio · UGC founder story"><span class="card-play glass glass--liquid" aria-hidden="true"><span class="play-dot"></span></span></button>
+          </div>
+          <figcaption><span class="card-n">06</span>Spec · Small business · Founder story</figcaption>
+        </figure>
+      </div>
+      <p class="wrap work-more"><button class="btn btn-glass glass glass--liquid reel-open" type="button" data-video="/assets/work/reel" data-caption="The reel · cafés, restaurants, boutiques and more"><span class="play-dot" aria-hidden="true"></span>Play the full reel</button></p>
     </section>
     <section class="band" id="services" aria-labelledby="services-title">
       <div class="wrap section-head" data-scene="lens">
-        <h2 id="services-title" class="reveal-words">One offer. <em>Made to be seen.</em></h2>
-        <p class="lede">Ads, films and social content that stop the scroll and bring people through your door.</p>
+        <p class="eyebrow">The offer</p>
+        <h2 id="services-title" class="reveal-words">Look like the obvious choice. <em>In 5 days.</em></h2>
+        <p class="lede">Ads, films and UGC that stop the scroll and bring people through your door. You give us 15 minutes. We do the rest.</p>
       </div>
-      <div class="wrap tracks tracks--single" data-scene="lattice">
-        <article class="track glass">
+      <ul class="wrap value-strip" aria-label="Why it’s easy to say yes">
+        <li class="glass"><span class="vs-k">What you get</span><strong>Content that makes you the obvious pick</strong><span class="vs-d">Made to stop the scroll on Instagram, TikTok and Reels.</span></li>
+        <li class="glass"><span class="vs-k">Proof first</span><strong>Your first ad is free</strong><span class="vs-d">See it before you pay for anything.</span></li>
+        <li class="glass"><span class="vs-k">How fast</span><strong>First cut in 5 days</strong><span class="vs-d">Then two rounds of changes, included.</span></li>
+        <li class="glass"><span class="vs-k">Your part</span><strong>15 minutes</strong><span class="vs-d">One call. We plan, create and edit the rest.</span></li>
+      </ul>
+      <div class="wrap offer-grid" data-scene="lattice">
+        <article class="track glass offer-stack">
           <span class="track-glow" aria-hidden="true"></span>
-          <h3>Creative <em>for your business</em></h3>
           <p class="offer-name">The Seen Stack</p>
-          <p class="offer-dream">Look like the obvious choice before anyone calls.</p>
+          <h3>Everything you need <em>to be seen.</em></h3>
           <p class="half-note">One 15-minute call. We plan the shots, film or generate them, and hand you posts ready to go up in both languages.</p>
           <ul class="offer-rows">
-              <li><span class="row-n">01</span><span><strong>Brand identity</strong><em class="offer-desc">Logo, colors, type and a voice people remember.</em></span></li>
-              <li><span class="row-n">02</span><span><strong>Brand film</strong><em class="offer-desc">One video that explains what you do in under a minute.</em></span></li>
-              <li><span class="row-n">03</span><span><strong>Social cuts</strong><em class="offer-desc">Reels, ads and UGC-style clips from the same shoot.</em></span></li>
-              <li><span class="row-n">04</span><span><strong>Both languages</strong><em class="offer-desc">English and Spanish captions or voice-over on every piece.</em></span></li>
-              <li><span class="row-n">05</span><span><strong>Motion graphics</strong><em class="offer-desc">Logo animation and on-screen text that match your brand.</em></span></li>
+          <li><span class="row-n">01</span><span><strong>Brand identity</strong><em class="offer-desc">Logo, colors, type and a voice people remember.</em></span></li>
+          <li><span class="row-n">02</span><span><strong>Brand film</strong><em class="offer-desc">One video that explains what you do in under a minute.</em></span></li>
+          <li><span class="row-n">03</span><span><strong>Social cuts &amp; UGC ads</strong><em class="offer-desc">Reels, ads and UGC-style clips from the same shoot.</em></span></li>
+          <li><span class="row-n">04</span><span><strong>Both languages</strong><em class="offer-desc">English and Spanish captions or voice-over on every piece.</em></span></li>
+          <li><span class="row-n">05</span><span><strong>Motion graphics</strong><em class="offer-desc">Logo animation and on-screen text that match your brand.</em></span></li>
           </ul>
-          <p>You give us 15 minutes. We handle the rest. First cut in 5 days.</p>
-          <p class="guarantee" data-guarantee hidden>If the first cut isn't right, we re-edit it. If it still isn't right after your two rounds of changes, you don't pay.</p>
-          <div class="free-offer glass" id="spec-ad">
-            <h4>Free Spec Ad</h4>
-            <p>See it before you pay for it. Send us your business and we'll make you a short vertical ad, free.</p>
+          <p class="stack-total">You give us 15 minutes. We handle the rest. First cut in 5 days.</p>
+          <p class="stack-ctas"><a class="btn btn-gold" href="#spec-ad">Start with a free spec ad</a><a class="btn btn-glass glass glass--liquid" data-config="calIntro" data-placeholder="P01" href="">Book a 15-min call</a></p>
+        </article>
+        <aside class="guarantee-card glass" data-guarantee hidden aria-labelledby="g-title">
+          <span class="g-seal"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M24 4 40 10v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="m17 24 5 5 9-10"/></svg></span>
+          <h3 id="g-title">The <em>guarantee</em></h3>
+          <p>If the first cut isn’t right, we re-edit it. If it still isn’t right after your two rounds of changes, you don’t pay.</p>
+        </aside>
+      </div>
+      <div class="wrap">
+        <div class="free-offer glass" id="spec-ad">
+          <div class="free-copy">
+            <p class="eyebrow">Step one · Free</p>
+            <h3>Get a free <em>spec ad.</em></h3>
+            <p>See it before you pay for it. Send us your business and we’ll make you a short vertical ad, free.</p>
             <ul class="bullets">
                 <li>A 15–30s vertical ad made for your business</li>
                 <li>In English, Spanish or both</li>
@@ -228,74 +349,119 @@
                 <li>Yours to keep, with no contract</li>
                 <li>Delivered in 5 days</li>
             </ul>
+          </div>
+          <div class="free-form">
             <form class="form" data-form="spec" data-offer="free-spec-ad" data-config="formEndpoint" data-placeholder="P06" novalidate data-msg-required="Fill in this field." data-msg-email="Enter a valid email.">
               <div class="hp" aria-hidden="true">
                 <label>Company website<input name="company_website" tabindex="-1" autocomplete="off" /></label>
               </div>
               <label>Business name<input name="business" autocomplete="organization" required /></label>
               <label>Instagram or website<input name="handle" required /></label>
-              <label>Email<span class="field-help">We'll send your ad here. Nothing else.</span><input type="email" name="email" autocomplete="email" required /></label>
+              <label>Email<span class="field-help">We’ll send your ad here. Nothing else.</span><input type="email" name="email" autocomplete="email" required /></label>
               <p class="form-error" role="alert" hidden></p>
-              <p class="form-send-error" role="alert" hidden>We couldn't send that. <span class="form-fallback"><a data-config="email" data-placeholder="P04" href=""></a></span></p>
+              <p class="form-send-error" role="alert" hidden>We couldn’t send that. <span class="form-fallback"><a data-config="email" data-placeholder="P04" href=""></a></span></p>
               <button class="btn btn-gold btn-wide" type="submit">Get my free spec ad</button>
-              <p class="form-ok" role="status" hidden>Got it. We'll email you within 24 hours to start your ad.</p>
+              <p class="form-ok" role="status" hidden>Got it. We’ll email you within 24 hours to start your ad.</p>
             </form>
           </div>
-          <p class="scarcity" data-preview-only hidden>We take on <span data-placeholder="P17">[PLACEHOLDER: number]</span> new creative clients a month.</p>
-        </article>
-      </div>
-    </section>
-    <!-- Real estate is turned off while VeloxLab focuses on local food, fitness, beauty and retail. Remove "hidden" to bring it back. -->
-    <section class="band" id="real-estate" data-scene="dust" aria-labelledby="spot-title" hidden>
-      <div class="wrap spot">
-        <div class="spot-media">
-          <div class="spot-frame glass" data-placeholder="P12" role="img" aria-label="Spec listing · Brickell-style · film + 2 reels (9:16)">
-            <picture>
-              <source srcset="/assets/work/listing-waterfront.avif" type="image/avif" />
-              <img src="/assets/work/listing-waterfront.webp" alt="" width="1600" height="905" loading="lazy" decoding="async" />
-            </picture>
-            <video class="card-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
-              <source data-src="/assets/work/listing-waterfront.webm" type="video/webm" />
-              <source data-src="/assets/work/listing-waterfront.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <p class="spot-cap" data-placeholder="P12">Spec listing · Brickell-style · film + 2 reels (9:16)</p>
         </div>
-        <div class="spot-copy">
-          <h2 id="spot-title" class="reveal-words">Real estate, <em>for example.</em></h2>
-          <p class="lede">Miami buyers scroll in two languages. We make listing films and reels that speak to both, so your listing gets seen by more of the people who can buy it.</p>
-          <ul class="outcomes">
-            <li data-placeholder="P12">Inquiries in both languages</li>
-            <li data-placeholder="P12">Faster from listing to post</li>
-            <li data-placeholder="P12">A cleaner listing page</li>
-          </ul>
-          <p><a class="btn btn-glass glass glass--liquid" href="/?topic=real-estate#contact">Get a free spec ad for your listing</a></p>
-          <p class="field-help">Send us one listing link. We'll show you how it could look.</p>
-        </div>
+        <p class="scarcity" data-preview-only hidden>We take on <span data-placeholder="P17">[PLACEHOLDER: number]</span> new creative clients a month.</p>
       </div>
     </section>
     <section class="band" id="process" data-scene="brain-far" aria-labelledby="process-title">
       <div class="wrap">
-        <h2 id="process-title" class="reveal-words">How it <em>works</em></h2>
-        <ol class="steps">
-        <li class="step glass"><span class="step-n">01</span><h3>Brief</h3><p>A 15-minute call about your goals, your customers and the look you want.</p></li>
-        <li class="step glass"><span class="step-n">02</span><h3>Create</h3><p>We plan it, shoot or generate it, and deliver the first cut in 5 days.</p></li>
-        <li class="step glass"><span class="step-n">03</span><h3>Revise</h3><p>Two rounds of changes are included.</p></li>
-        <li class="step glass"><span class="step-n">04</span><h3>Launch</h3><p>Your content is ready to post, sized for every feed.</p></li>
+        <div class="section-head">
+          <p class="eyebrow">How we work</p>
+          <h2 id="process-title" class="reveal-words">One call. <em>Your first cut in 5 days.</em></h2>
+          <p class="lede">Here’s exactly what happens, and the only parts that need you.</p>
+        </div>
+        <ol class="timeline">
+        <li class="tl glass">
+          <p class="tl-when">Today</p>
+          <h3>The call</h3>
+          <dl class="tl-who">
+            <div><dt>You</dt><dd>15 minutes on the phone: your goals, your customers and the look you want.</dd></div>
+            <div><dt>Us</dt><dd>We plan the shots and write the script in English, Spanish or both.</dd></div>
+          </dl>
+        </li>
+        <li class="tl glass">
+          <p class="tl-when">Days 1–4</p>
+          <h3>We create</h3>
+          <dl class="tl-who">
+            <div><dt>You</dt><dd>Nothing. Get back to running your business.</dd></div>
+            <div><dt>Us</dt><dd>We film, generate or combine both, then edit and write the captions.</dd></div>
+          </dl>
+        </li>
+        <li class="tl glass">
+          <p class="tl-when">Day 5</p>
+          <h3>Your first cut</h3>
+          <dl class="tl-who">
+            <div><dt>You</dt><dd>Watch it on your phone and tell us what to change.</dd></div>
+            <div><dt>Us</dt><dd>We send you the first cut.</dd></div>
+          </dl>
+        </li>
+        <li class="tl glass">
+          <p class="tl-when">Next</p>
+          <h3>Make it right</h3>
+          <dl class="tl-who">
+            <div><dt>You</dt><dd>Send us your notes.</dd></div>
+            <div><dt>Us</dt><dd>Two rounds of changes are included.</dd></div>
+          </dl>
+        </li>
+        <li class="tl glass">
+          <p class="tl-when">Launch</p>
+          <h3>Go live</h3>
+          <dl class="tl-who">
+            <div><dt>You</dt><dd>Post it.</dd></div>
+            <div><dt>Us</dt><dd>You get every file sized for every feed, ready for Instagram, TikTok and Reels.</dd></div>
+          </dl>
+        </li>
         </ol>
-        <p class="section-cta"><a class="btn btn-gold" data-config="calIntro" data-placeholder="P01" href="">Book a 15-min call</a></p>
+        <p class="section-cta"><a class="btn btn-gold" href="#spec-ad">Start with a free spec ad</a><a class="btn btn-glass glass glass--liquid" data-config="calIntro" data-placeholder="P01" href="">Book a 15-min call</a></p>
       </div>
     </section>
-    <section class="band" id="about" data-scene="globe" aria-labelledby="why-title">
-      <div class="wrap about">
-        <h2 id="why-title" class="reveal-words">Miami speaks two languages. <em>Your business should too.</em></h2>
-        <p class="why-lead lede">We write in English and Spanish from the start. Your Spanish customers get copy written for them, not run through a translator, and your English customers get the same care.</p>
-        <ul class="pillars">
-        <li class="glass"><strong>Native in both</strong> Every caption, script and page written fresh in each language.</li>
-        <li class="glass"><strong>Made to look premium</strong> Cinematic video and design that put you next to the biggest names in your market.</li>
-        <li class="glass"><strong>One studio</strong> Concept, shoot, edit and captions from the same team, so nothing gets lost between vendors.</li>
-        </ul>
-        <p class="section-cta"><a class="btn btn-gold" data-config="calIntro" data-placeholder="P01" href="">Book a 15-min call</a></p>
+    <section class="band" id="faq" data-scene="globe" aria-labelledby="faq-title">
+      <div class="wrap faq">
+        <div class="faq-head">
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-title" class="reveal-words">Before you <em>ask.</em></h2>
+          <p class="lede">What most owners want to know before the first call.</p>
+          <p><a class="btn btn-gold" href="#spec-ad">Get a free spec ad</a></p>
+        </div>
+        <div class="faq-list">
+        <details class="faq-item glass">
+          <summary>Is the spec ad really free?</summary>
+          <p>Yes. We make a 15–30 second vertical ad for your business at no cost. It’s yours to keep, with no contract.</p>
+        </details>
+        <details class="faq-item glass">
+          <summary>What do you need from me?</summary>
+          <p>15 minutes. On a short call you tell us your goals, your customers and the look you want. We plan, create and edit the rest.</p>
+        </details>
+        <details class="faq-item glass">
+          <summary>How fast will I see something?</summary>
+          <p>Your first cut arrives in 5 days. Two rounds of changes are included after that.</p>
+        </details>
+        <details class="faq-item glass" data-guarantee hidden>
+          <summary>What if I don’t like it?</summary>
+          <p>If the first cut isn’t right, we re-edit it. If it still isn’t right after your two rounds of changes, you don’t pay.</p>
+        </details>
+        <details class="faq-item glass">
+          <summary>Is it made with AI? Will it look fake?</summary>
+          <p>We film it, generate it with AI or combine both, whichever looks best for your business. The free spec ad lets you judge the quality before you spend anything.</p>
+        </details>
+        <details class="faq-item glass">
+          <summary>Do you work in Spanish?</summary>
+          <p>Yes. Every piece comes in English, Spanish or both, written fresh in each language, not run through a translator.</p>
+        </details>
+        <details class="faq-item glass">
+          <summary>Where can I use it?</summary>
+          <p>Everything comes ready for Instagram, TikTok and Reels, sized for every feed.</p>
+        </details>
+        <details class="faq-item glass">
+          <summary>How much does it cost?</summary>
+          <p>It depends on what you need. You’ll get a clear plan on the 15-minute call, and your first ad is free.</p>
+        </details>
+        </div>
       </div>
     </section>
     <section class="band" id="contact" data-scene="spade" aria-labelledby="contact-title">
@@ -352,8 +518,9 @@
       </div>
       <nav aria-label="Footer">
       <a href="#work">Work</a>
-      <a href="#services">Services</a>
+      <a href="#services">Offer</a>
       <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
       </nav>
       <div>

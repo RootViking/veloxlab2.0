@@ -243,7 +243,7 @@
   });
 })();
 
-/* Experience layer: loader, liquid glass, dock, pinned work gallery,
+/* Experience layer: loader, liquid glass, dock, pinned work gallery (when present),
    headline reveals and Lenis smooth scroll. The particle world itself is
    js/stage.js. Reduced motion skips the motion and shows everything. */
 (function () {
@@ -375,7 +375,7 @@
 
   /* ---------- Soft entrances for cards and panels ---------- */
 
-  var rvEls = Array.prototype.slice.call(document.querySelectorAll(".track, .step, .pillars li, .spot-frame, .reel-frame, .contact-panel, .about blockquote, .section-head .lede"));
+  var rvEls = Array.prototype.slice.call(document.querySelectorAll(".track, .reel-frame, .contact-panel, .section-head .lede, .ba, .ugc, .value-strip li, .guarantee-card, .free-offer, .tl, .faq-item"));
   var counters = new Map();
   rvEls.forEach(function (el) {
     var k = counters.get(el.parentNode) || 0;
@@ -392,7 +392,8 @@
 
   /* ---------- Process line ---------- */
 
-  var steps = document.querySelector(".steps");
+  var steps = document.querySelector(".steps, .timeline");
+  var stepsTall = !!(steps && steps.classList.contains("timeline"));
   var stepsLine = null;
   if (steps) { stepsLine = document.createElement("span"); stepsLine.className = "steps-line"; stepsLine.setAttribute("aria-hidden", "true"); stepsLine.appendChild(document.createElement("i")); steps.appendChild(stepsLine); }
 
@@ -466,7 +467,8 @@
 
     if (stepsLine) {
       var sr = steps.getBoundingClientRect();
-      stepsLine.style.setProperty("--p", clamp((vh * 0.85 - sr.top) / (vh * 0.5), 0, 1).toFixed(3));
+      var sp = stepsTall ? (vh * 0.7 - sr.top) / Math.max(1, sr.height) : (vh * 0.85 - sr.top) / (vh * 0.5);
+      stepsLine.style.setProperty("--p", clamp(sp, 0, 1).toFixed(3));
     }
 
     if (ind && frame % 6 === 0) {
@@ -569,4 +571,75 @@
     var btn = e.target.closest && e.target.closest(".card-open, .reel-open");
     if (btn) { e.preventDefault(); open(btn); }
   });
+})();
+
+/* Before/after: drag (or hover, with a mouse) to move the line between the
+   phone photo and the finished ad. The range input carries keyboard and
+   screen-reader control. Each one sweeps once as it comes into view. */
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll(".ba-media"));
+  if (!items.length) return;
+
+  items.forEach(function (m) {
+    var range = m.querySelector(".ba-range");
+    var dragging = false;
+    function set(v) {
+      v = Math.max(0, Math.min(100, v));
+      m.style.setProperty("--p", (v / 100).toFixed(4));
+      if (range) range.value = Math.round(v);
+    }
+    function fromEvent(e) {
+      var r = m.getBoundingClientRect();
+      set((e.clientX - r.left) / r.width * 100);
+    }
+    function touched() { m._touched = true; if (m._raf) cancelAnimationFrame(m._raf); }
+    m._set = set;
+    if (range) range.addEventListener("input", function () { touched(); set(+range.value); });
+    m.addEventListener("pointerdown", function (e) {
+      touched(); dragging = true; fromEvent(e);
+      if (e.pointerType === "mouse" && m.setPointerCapture) m.setPointerCapture(e.pointerId);
+    });
+    m.addEventListener("pointermove", function (e) {
+      if (dragging || (hover && e.pointerType === "mouse")) { touched(); fromEvent(e); }
+    });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (ev) {
+      m.addEventListener(ev, function () { dragging = false; });
+    });
+  });
+
+  if (reduce || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      var m = en.target;
+      if (m._touched) return;
+      var t0 = null, from = 92, to = 50, dur = 1600;
+      m._set(from);
+      (function step(t) {
+        if (m._touched) return;
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / dur);
+        var e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        m._set(from + (to - from) * e);
+        if (k < 1) m._raf = requestAnimationFrame(step);
+      })(performance.now());
+    });
+  }, { threshold: 0.5 });
+  items.forEach(function (m) { io.observe(m); });
+})();
+
+/* Ad landing page: the sticky phone button steps aside while a form is on
+   screen, so it never covers the fields it points to. */
+(function () {
+  var btn = document.querySelector(".lp-sticky");
+  if (!btn || !("IntersectionObserver" in window)) return;
+  var showing = new Set();
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) showing.add(en.target); else showing.delete(en.target); });
+    btn.classList.toggle("is-off", showing.size > 0);
+  }, { threshold: 0.15 });
+  document.querySelectorAll("form[data-form], .lp-hero").forEach(function (el) { io.observe(el); });
 })();

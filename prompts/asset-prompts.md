@@ -95,3 +95,38 @@ Upgrade spend: 35 credits. Running total for the redesign: 69 of 100.
 ```
 
 Then scale `og.png` to 1200×630 JPEG.
+
+## Proof and UGC round (Nov 19, 2026)
+
+Model `gpt_image_2_5`. "Before" stills are medium quality, 2k, 4:5, made from the matching ad still as a reference. UGC stills are high quality, 2k, 9:16. Clips are `grok_video_v15_lite`, 5 s, 720p, with the still as the start image. Every prompt asked for no text, captions, logos or watermark. The caption hooks on the site are HTML, so they are translated with the page.
+
+| File (`assets/work/`) | Job | What it is |
+| --- | --- | --- |
+| `cafe-before` | `ce002656-2781-48c1-9515-9d97ccb09f8f` | smartphone snapshot of the café pour, flat overhead light, busy counter |
+| `food-before` | `fd532046-6d62-42d3-a46d-977b4551bdcd` | smartphone snapshot of the fish plate on a steel kitchen counter |
+| `ugc-serum` | still `fdc06a65-e24e-4cc1-95d3-44afc87d492a`, clip `e476ea89-8451-4bf9-a4b1-27c651defee6` | creator selfie with an amber serum bottle, bathroom window light |
+| `ugc-gym` | still `ac09287f-858a-4b85-a8d6-1009b4f588b8`, clip `f1a217fd-8652-4371-b79e-7d1cddd47d70` | member selfie after a workout, sunlit industrial gym |
+| `ugc-coffee` | still `02dd23fc-a6f7-4d5c-9b9d-131706fcefb3`, clip `cafb1bf2-baac-42d1-8054-dae5da9101dc` | point-of-view unboxing of a black coffee bag with a gold sticker |
+| `ugc-founder` | still `c9aa25f8-a814-453e-9e4d-e39ccc7bdeb1`, clip `5f3e9eff-60b2-4216-abbc-c4c100571672` | ceramics studio owner talking at her workbench |
+
+- **Not used:** a boutique "before" (`12fe4535-416a-4769-b2cb-a118ba34041c`), a boutique ad still (`60b726bd-1d3d-427b-8ce9-7eb46453632b`) and its clip (`d6a0c2b8-9970-4b5e-aac5-ab7cc1ca66e5`). The boutique piece was dropped for the UGC set.
+- **Stills:** encoded with Pillow to WebP (q78) and AVIF (q55), 1100×1375 for the before/after, 720×1280 for UGC.
+- **Loops:** same crossfade method as the card loops (the last 0.6 s fades into the start), with the audio removed. `ugc-gym` is scaled to 576 px wide and encoded at a higher CRF because its busy background made the file large.
+- **Spend this round:** about 39.75 credits.
+
+## Listing film, "The Reveal" (Nov 19, 2026)
+
+A spec listing ad for realtors. One fictional bayfront house, cut into a 24.5-second vertical film in English and Spanish. Stills are `gpt_image_2_5`, high quality, 2k, 9:16. The hero aerial was made first, and every other still used it as an image reference so the house stays the same. Clips are `kling3_0`, Pro mode, 5 s, silent, 9:16, using the still as the start image.
+
+| Shot | Still job | Clip job | Move |
+| --- | --- | --- | --- |
+| Aerial (hero) | `595d061e-317c-4fcd-9af6-ade24199da11` | `6fa2a35b-d415-4268-86b6-3a85a1cc2dda` | drone descent toward the pool |
+| Gold wireframe twin | `acd0b9c1-4f0f-42af-92f9-7dc28e8f7504` | `221956be-48cb-41d8-be07-87178312ec62` | morph: start = wireframe, end = aerial still |
+| Entry / living | `6e7d0f57-d7f4-4528-a59d-816ea8c064b3` | `e3b7b6a0-6578-4fd5-8cea-f1e73d17d153` | glide through the pivot door |
+| Kitchen | `922fbee9-b68e-4f94-9690-7be157d8bd86` | `2c531757-cb65-4ad4-b8b3-9bbf11740371` | lateral slide along the island |
+| Primary suite | `87fb8458-e442-4e5d-80d6-775ef5155624` | `5d7d1647-4953-4e84-9a3d-7d5b379b7156` | push-in, curtains billow |
+| Pool deck | `49e784e9-e741-4272-a3e9-d27cb5d10959` | `d9302c0e-891c-4e34-bf4a-e1b8bbe53047` | low glide over the water |
+
+- **Edit:** the morph opens the film, then drone, entry, kitchen, suite and pool. The morph plays in reverse to close on the wireframe, which holds for the "Book a private showing" card. Crossfades are 0.35 s. The text cards are PNGs set in Geist and Instrument Serif (from `assets/fonts`, converted to TTF) and overlaid with ffmpeg, because this ffmpeg build has no drawtext.
+- **Files:** `listing-reveal` (EN) and `listing-reveal-es` (ES) are the full films at 720×1280, opened in the viewer. `listing-reveal-loop` is a text-free 9.4 s boomerang of the morph at 576 px wide, the in-card loop. The `listing-reveal` WebP/AVIF is the aerial still, used as the poster. The 1080p masters are in `exports/`, which is git-ignored and never deployed.
+- **Spend:** 6 stills × 2.75 + 6 clips × 7.5 = 61.5 credits.

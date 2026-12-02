@@ -17,5 +17,5 @@ window.VELOX_CONFIG = {
   },
   formEndpoint: "https://formsubmit.co/ajax/sadielalmanza@outlook.com",
   showLimitedSpots: false,
-  showGuarantees: false
+  showGuarantees: true
 };
