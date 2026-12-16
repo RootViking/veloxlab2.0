@@ -224,7 +224,14 @@ function init() {
   const yaw = parseFloat(hero.getAttribute("data-model-yaw") || "0");
   const H = parseFloat(hero.getAttribute("data-model-height") || "3.0");
 
-  loader.load(hero.getAttribute("data-model") || "/assets/models/bust.glb", (gltf) => {
+  /* A host that cannot serve .glb files may hand the model over as bytes in
+     window.__HERO_MODEL (an ArrayBuffer) instead of a URL. */
+  const loadModel = (onLoad) => {
+    const inline = window.__HERO_MODEL;
+    if (inline) loader.parse(inline, "", onLoad);
+    else loader.load(hero.getAttribute("data-model") || "/assets/models/bust.glb", onLoad);
+  };
+  loadModel((gltf) => {
     gltf.scene.updateMatrixWorld(true);
     const geos = [];
     gltf.scene.traverse((o) => {
