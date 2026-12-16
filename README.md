@@ -34,7 +34,18 @@ If WebGL is not available, the page still works. It shows the type, a soft CSS g
   - Commissions: the section pins, and four example builds scroll sideways while their line drawings draw themselves. On mobile they stack.
   - Method: the geometry draws itself as you scroll.
   - Manifesto: the words light up with scroll position.
-- Bust model: Lee Perry-Smith head scan by Infinite-Realities, CC BY 3.0. It is credited in the footer. It stands in for a custom-made bust.
+- Bust model: Lee Perry-Smith head scan by Infinite-Realities, CC BY 3.0, credited in the footer. It stands in for a custom-made bust. The raw file is in `design/source/bust/`.
+- Stone: `src/stone.js` paints polished marble, raw chiselled stone (below the chest) and the gold seams in 3D from position. It needs no UVs or textures, so any model works.
+
+## Replacing the bust
+
+See `docs/custom-bust.md` for the concept, the AI prompts, the sculptor brief and the swap-in steps. In short:
+
+```bash
+npm run bust -- design/source/bust/<new-model>.glb
+```
+
+This cleans and compresses the model to `assets/models/bust.glb`. The scene loads plain, Draco and meshopt GLBs.
 
 ## Copy
 

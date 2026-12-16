@@ -4,12 +4,15 @@
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Color, ACESFilmicToneMapping, SRGBColorSpace,
   PMREMGenerator, MeshPhysicalMaterial, SpotLight, DirectionalLight, AmbientLight,
-  PlaneGeometry, Mesh, Vector3, Vector2, CanvasTexture, RepeatWrapping, BufferGeometry,
+  PlaneGeometry, Mesh, Vector3, Vector2, BufferGeometry,
   Float32BufferAttribute, Points, ShaderMaterial, AdditiveBlending, ConeGeometry,
-  DoubleSide, Clock, MathUtils, Group, Box3
+  DoubleSide, Clock, MathUtils, Group, Box3, BufferAttribute
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+import { makeStone } from "./stone.js";
 
 const canvas = document.querySelector("[data-hero-canvas]");
 const hero = document.querySelector("[data-hero]");
@@ -193,55 +196,13 @@ function init() {
   silk.rotation.x = 0.22;
   scene.add(silk);
 
-  /* Marble: a procedural vein texture painted once on a canvas. */
-  const marbleTex = new CanvasTexture(paintMarble(small ? 512 : 1024));
-  marbleTex.colorSpace = SRGBColorSpace;
-  marbleTex.wrapS = marbleTex.wrapT = RepeatWrapping;
-  const marble = new MeshPhysicalMaterial({
-    color: 0xf1ece4, map: marbleTex, roughness: 0.42, metalness: 0,
-    clearcoat: 0.35, clearcoatRoughness: 0.35,
-    sheen: 0.4, sheenColor: new Color(0xfff4e6), sheenRoughness: 0.6
-  });
-
-  /* Gold seams: kintsugi-like cracks in the marble that fill with gold and
-     carry light along them, like data. They grow upward once the bust loads. */
-  const seamUniforms = { uTime: { value: 0 }, uReveal: { value: reduce ? 1 : 0 }, uScale: { value: 1 }, uGlow: { value: 0 } };
-  marble.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, seamUniforms);
-    shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nuniform float uScale; varying vec3 vSeamP;")
-      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvSeamP = position * uScale;");
-    shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", `#include <common>
-        uniform float uTime; uniform float uReveal; uniform float uGlow; varying vec3 vSeamP;
-        float sHash(vec3 p){ p = fract(p*0.3183099 + 0.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
-        float sNoise(vec3 x){
-          vec3 i = floor(x); vec3 f = fract(x); f = f*f*(3.0-2.0*f);
-          return mix(mix(mix(sHash(i), sHash(i+vec3(1,0,0)), f.x), mix(sHash(i+vec3(0,1,0)), sHash(i+vec3(1,1,0)), f.x), f.y),
-                     mix(mix(sHash(i+vec3(0,0,1)), sHash(i+vec3(1,0,1)), f.x), mix(sHash(i+vec3(0,1,1)), sHash(i+vec3(1,1,1)), f.x), f.y), f.z);
-        }
-        float sFbm(vec3 p){ return 0.55*sNoise(p) + 0.3*sNoise(p*2.1+3.7) + 0.15*sNoise(p*4.3+9.1); }
-      `)
-      .replace("#include <map_fragment>", `#include <map_fragment>
-        float sN = sFbm(vSeamP*1.5 + vec3(4.0, 1.0, 2.0));
-        float sN2 = sFbm(vSeamP*2.4 + vec3(11.0, 7.0, 3.0));
-        float sW = fwidth(sN)*1.4 + 0.006;
-        float sW2 = fwidth(sN2)*1.0 + 0.003;
-        float seam = max(1.0 - smoothstep(0.0, sW, abs(sN - 0.5)),
-                         (1.0 - smoothstep(0.0, sW2, abs(sN2 - 0.52))) * smoothstep(0.42, 0.6, sN));
-        float front = mix(-2.0, 2.2, uReveal);
-        seam *= 1.0 - smoothstep(front - 0.35, front, vSeamP.y);
-        vec3 sGold = vec3(0.86, 0.66, 0.30);
-        diffuseColor.rgb = mix(diffuseColor.rgb, sGold, seam);
-      `)
-      .replace("#include <metalnessmap_fragment>", "#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, 1.0, seam);")
-      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.22, seam);")
-      .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
-        float pulse = pow(0.5 + 0.5*sin(sN*90.0 - uTime*1.8 + vSeamP.y*2.0), 6.0);
-        float edge = (1.0 - smoothstep(front - 0.35, front, vSeamP.y)) * smoothstep(front - 0.5, front - 0.05, vSeamP.y);
-        totalEmissiveRadiance += sGold * seam * (0.35 + pulse*(1.2 + uGlow) + edge*2.5);
-      `);
+  /* Stone: polished marble on the figure, raw chiselled stone on the block
+     and the lower bust, gold seams through both (see stone.js). */
+  const seamUniforms = {
+    uTime: { value: 0 }, uReveal: { value: reduce ? 1 : 0 }, uGlow: { value: 0 },
+    uRoughY0: { value: -9 }, uRoughY1: { value: -8 }
   };
+  const marble = makeStone(seamUniforms, 0);
 
   const clock = new Clock();
   const bust = new Group();
@@ -253,27 +214,57 @@ function init() {
     { el: document.querySelector('[data-anchor="jaw"]'), local: new Vector3(-0.55, -0.4, 0.55) }
   ].filter((a) => a.el);
 
-  new GLTFLoader().load(hero.getAttribute("data-model") || "/assets/models/bust.glb", (gltf) => {
+  /* Any GLB works: plain, Draco or meshopt-compressed. Node transforms are
+     baked into the geometry, which is centred and scaled to a fixed height,
+     so a new model needs no code changes. Optional per-model tweaks live in
+     data attributes on the hero: data-model-yaw (radians) and
+     data-model-height (scene units). */
+  const draco = new DRACOLoader().setDecoderPath("/assets/vendor/draco/");
+  const loader = new GLTFLoader().setDRACOLoader(draco).setMeshoptDecoder(MeshoptDecoder);
+  const yaw = parseFloat(hero.getAttribute("data-model-yaw") || "0");
+  const H = parseFloat(hero.getAttribute("data-model-height") || "3.0");
+
+  loader.load(hero.getAttribute("data-model") || "/assets/models/bust.glb", (gltf) => {
+    gltf.scene.updateMatrixWorld(true);
+    const geos = [];
     gltf.scene.traverse((o) => {
-      if (o.isMesh) {
-        o.material = marble;
-        o.geometry.computeVertexNormals();
+      if (!o.isMesh) return;
+      const g = o.geometry.clone();
+      /* Compressed models store quantized positions; unpack to floats before
+         baking transforms, or scaling would clamp them. */
+      const p = g.attributes.position;
+      if (p.normalized || !(p.array instanceof Float32Array)) {
+        const f = new Float32Array(p.count * 3);
+        for (let i = 0; i < p.count; i++) { f[i * 3] = p.getX(i); f[i * 3 + 1] = p.getY(i); f[i * 3 + 2] = p.getZ(i); }
+        g.setAttribute("position", new BufferAttribute(f, 3));
       }
+      g.deleteAttribute("normal");
+      g.applyMatrix4(o.matrixWorld);
+      ["uv", "uv1", "color", "tangent"].forEach((k) => g.deleteAttribute(k));
+      geos.push(g);
     });
-    const m = gltf.scene;
-    const box = new Box3().setFromObject(m);
-    const dims = box.getSize(new Vector3());
-    const H = 3.0;
-    const k = H / dims.y;
-    m.scale.setScalar(k);
-    seamUniforms.uScale.value = k;
-    const c = box.getCenter(new Vector3()).multiplyScalar(k);
-    m.position.set(-c.x, -c.y, -c.z);
-    bust.add(m);
+    if (!geos.length) return;
+    const box = new Box3();
+    geos.forEach((g) => { if (yaw) g.rotateY(yaw); g.computeBoundingBox(); box.union(g.boundingBox); });
+    const c = box.getCenter(new Vector3());
+    const k = H / box.getSize(new Vector3()).y;
+    geos.forEach((g) => {
+      g.translate(-c.x, -c.y, -c.z);
+      g.scale(k, k, k);
+      g.computeVertexNormals();
+      bust.add(new Mesh(g, marble));
+    });
+    const dims = box.getSize(new Vector3()).multiplyScalar(k);
+    const bottom = -H / 2;
+
+    /* Non finito: polished face, raw chiselled stone toward the chest, on a
+       ragged line, so the figure reads as still emerging from the block. */
+    seamUniforms.uRoughY0.value = bottom + H * 0.08;
+    seamUniforms.uRoughY1.value = bottom + H * 0.5;
+
     bust.position.set(0.1, 0.32, 0);
-    const w = dims.x * k, d = dims.z * k;
-    anchors[0] && anchors[0].local.set(w * 0.12, H * 0.42, d * 0.12);
-    anchors[1] && anchors[1].local.set(-w * 0.2, -H * 0.16, d * 0.22);
+    anchors[0] && anchors[0].local.set(dims.x * 0.12, H * 0.42, dims.z * 0.12);
+    anchors[1] && anchors[1].local.set(-dims.x * 0.2, -H * 0.16, dims.z * 0.22);
     hero.classList.add("is-3d");
     loadedAt = clock.getElapsedTime();
     if (reduce) render(0);
@@ -330,7 +321,7 @@ function init() {
 
     bust.rotation.y = -0.38 + eased.x * 0.55 + scrollEased * 0.9 + Math.sin(t * 0.18) * 0.04;
     bust.rotation.x = eased.y * 0.12 - scrollEased * 0.1;
-    bust.position.y = Math.sin(t * 0.5) * 0.035 + scrollEased * 0.4;
+    bust.position.y = 0.32 + Math.sin(t * 0.5) * 0.035 + scrollEased * 0.4;
 
     camera.position.set(
       camBase.x - eased.x * 0.5,
@@ -363,45 +354,4 @@ function init() {
     resize();
     render(clock.getElapsedTime());
   });
-}
-
-/* Cheap value-noise turbulence for marble veins. */
-function paintMarble(n) {
-  const c = document.createElement("canvas");
-  c.width = c.height = n;
-  const ctx = c.getContext("2d");
-  const img = ctx.createImageData(n, n);
-  const G = 64;
-  const grid = new Float32Array(G * G);
-  for (let i = 0; i < grid.length; i++) grid[i] = Math.random();
-  const noise = (x, y) => {
-    const xi = Math.floor(x), yi = Math.floor(y);
-    const xf = x - xi, yf = y - yi;
-    const s = (t) => t * t * (3 - 2 * t);
-    const g = (a, b) => grid[((b % G + G) % G) * G + ((a % G + G) % G)];
-    const a = g(xi, yi), b = g(xi + 1, yi), cc = g(xi, yi + 1), d = g(xi + 1, yi + 1);
-    const u = s(xf), v = s(yf);
-    return a + (b - a) * u + (cc - a) * v + (a - b - cc + d) * u * v;
-  };
-  const turb = (x, y) => {
-    let t = 0, f = 1, amp = 1;
-    for (let o = 0; o < 5; o++) { t += Math.abs(noise(x * f, y * f) - 0.5) * amp; f *= 2; amp *= 0.5; }
-    return t;
-  };
-  for (let y = 0; y < n; y++) {
-    for (let x = 0; x < n; x++) {
-      const u = (x / n) * 8, v = (y / n) * 8;
-      const vein = Math.abs(Math.sin((u * 0.9 + v * 0.45) + turb(u, v) * 5.5));
-      const line = Math.pow(vein, 0.16);
-      const base = 0.93 + noise(u * 3, v * 3) * 0.06;
-      const k = base * (0.8 + 0.2 * line);
-      const i = (y * n + x) * 4;
-      img.data[i] = 255 * k;
-      img.data[i + 1] = 252 * k;
-      img.data[i + 2] = 246 * k;
-      img.data[i + 3] = 255;
-    }
-  }
-  ctx.putImageData(img, 0, 0);
-  return c;
 }

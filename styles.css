@@ -219,7 +219,7 @@ main:focus { outline: none; }
 
 .hero-foot { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; height: 28%; pointer-events: none; }
 .hero-foot > * { pointer-events: auto; }
-.hero-sub { position: absolute; left: var(--gutter); bottom: 2.4rem; max-width: 30ch; font-size: var(--t-sm); line-height: 1.6; color: var(--bone-2); letter-spacing: .02em; }
+.hero-sub { text-shadow: 0 0 18px #000, 0 0 4px #000; position: absolute; left: var(--gutter); bottom: 2.4rem; max-width: 30ch; font-size: var(--t-sm); line-height: 1.6; color: var(--bone-2); letter-spacing: .02em; }
 .hero-scroll { position: absolute; right: var(--gutter); bottom: 2.4rem; font-size: .6875rem; letter-spacing: .3em; text-transform: uppercase; color: var(--bone-2); display: flex; align-items: center; gap: .8rem; }
 .hero-scroll span { width: 1px; height: 42px; background: linear-gradient(180deg, transparent, var(--bone)); animation: drip 2.4s var(--ease-io) infinite; transform-origin: top; }
 @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
