@@ -2,6 +2,11 @@
   "private": true,
   "scripts": {
     "check:placeholders": "node scripts/check-placeholders.mjs",
-    "test": "node --test scripts/form-submit.test.mjs scripts/commitments.test.mjs"
+    "test": "node --test scripts/form-submit.test.mjs scripts/commitments.test.mjs",
+    "build:scene": "esbuild src/hero-scene.js --bundle --minify --format=esm --target=es2020 --outfile=assets/js/hero-scene.min.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
   }
 }
