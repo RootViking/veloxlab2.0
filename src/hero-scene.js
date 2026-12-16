@@ -156,14 +156,14 @@ function init() {
     const fn = `
       uniform float uTime; uniform float uScroll;
       float silkH(vec2 p){
-        float t = uTime*0.32 + uScroll*1.4;
+        float t = uTime*0.22 + uScroll*1.4;
         float h = 0.0;
-        h += 0.62*sin(p.x*0.34 + t + p.y*0.22);
+        h += 0.38*sin(p.x*0.34 + t + p.y*0.22);
         h += 0.26*sin(p.x*0.78 - t*1.2 + p.y*0.55 + 1.7);
         h += 0.06*sin(p.x*1.7 + t*1.5 - p.y*0.9);
         h += 0.14*sin(p.y*2.1 + p.x*0.45 - t*0.8);
         h += 0.03*p.x*p.x;                 /* lift at the sides */
-        h -= 0.25*exp(-p.x*p.x*0.25);        /* a soft dip under the button */
+        h += 0.36*exp(-p.x*p.x*0.14);        /* lift under the bust so its cut never shows */
         return h * smoothstep(-3.6, -1.2, p.y);
       }
     `;
@@ -189,7 +189,7 @@ function init() {
   const silkGeo = new PlaneGeometry(28, 7, small ? 180 : 320, small ? 50 : 90);
   silkGeo.rotateX(-Math.PI / 2);
   const silk = new Mesh(silkGeo, silkMat);
-  silk.position.set(0, -1.6, 2.6);
+  silk.position.set(0, -1.52, 2.6);
   silk.rotation.x = 0.22;
   scene.add(silk);
 
@@ -203,6 +203,47 @@ function init() {
     sheen: 0.4, sheenColor: new Color(0xfff4e6), sheenRoughness: 0.6
   });
 
+  /* Gold seams: kintsugi-like cracks in the marble that fill with gold and
+     carry light along them, like data. They grow upward once the bust loads. */
+  const seamUniforms = { uTime: { value: 0 }, uReveal: { value: reduce ? 1 : 0 }, uScale: { value: 1 }, uGlow: { value: 0 } };
+  marble.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, seamUniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nuniform float uScale; varying vec3 vSeamP;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvSeamP = position * uScale;");
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", `#include <common>
+        uniform float uTime; uniform float uReveal; uniform float uGlow; varying vec3 vSeamP;
+        float sHash(vec3 p){ p = fract(p*0.3183099 + 0.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+        float sNoise(vec3 x){
+          vec3 i = floor(x); vec3 f = fract(x); f = f*f*(3.0-2.0*f);
+          return mix(mix(mix(sHash(i), sHash(i+vec3(1,0,0)), f.x), mix(sHash(i+vec3(0,1,0)), sHash(i+vec3(1,1,0)), f.x), f.y),
+                     mix(mix(sHash(i+vec3(0,0,1)), sHash(i+vec3(1,0,1)), f.x), mix(sHash(i+vec3(0,1,1)), sHash(i+vec3(1,1,1)), f.x), f.y), f.z);
+        }
+        float sFbm(vec3 p){ return 0.55*sNoise(p) + 0.3*sNoise(p*2.1+3.7) + 0.15*sNoise(p*4.3+9.1); }
+      `)
+      .replace("#include <map_fragment>", `#include <map_fragment>
+        float sN = sFbm(vSeamP*1.5 + vec3(4.0, 1.0, 2.0));
+        float sN2 = sFbm(vSeamP*2.4 + vec3(11.0, 7.0, 3.0));
+        float sW = fwidth(sN)*1.4 + 0.006;
+        float sW2 = fwidth(sN2)*1.0 + 0.003;
+        float seam = max(1.0 - smoothstep(0.0, sW, abs(sN - 0.5)),
+                         (1.0 - smoothstep(0.0, sW2, abs(sN2 - 0.52))) * smoothstep(0.42, 0.6, sN));
+        float front = mix(-2.0, 2.2, uReveal);
+        seam *= 1.0 - smoothstep(front - 0.35, front, vSeamP.y);
+        vec3 sGold = vec3(0.86, 0.66, 0.30);
+        diffuseColor.rgb = mix(diffuseColor.rgb, sGold, seam);
+      `)
+      .replace("#include <metalnessmap_fragment>", "#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, 1.0, seam);")
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.22, seam);")
+      .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+        float pulse = pow(0.5 + 0.5*sin(sN*90.0 - uTime*1.8 + vSeamP.y*2.0), 6.0);
+        float edge = (1.0 - smoothstep(front - 0.35, front, vSeamP.y)) * smoothstep(front - 0.5, front - 0.05, vSeamP.y);
+        totalEmissiveRadiance += sGold * seam * (0.35 + pulse*(1.2 + uGlow) + edge*2.5);
+      `);
+  };
+
+  const clock = new Clock();
   const bust = new Group();
   scene.add(bust);
 
@@ -225,14 +266,16 @@ function init() {
     const H = 3.0;
     const k = H / dims.y;
     m.scale.setScalar(k);
+    seamUniforms.uScale.value = k;
     const c = box.getCenter(new Vector3()).multiplyScalar(k);
     m.position.set(-c.x, -c.y, -c.z);
     bust.add(m);
     bust.position.set(0.1, 0.32, 0);
     const w = dims.x * k, d = dims.z * k;
     anchors[0] && anchors[0].local.set(w * 0.12, H * 0.42, d * 0.12);
-    anchors[1] && anchors[1].local.set(-w * 0.3, -H * 0.34, d * 0.12);
+    anchors[1] && anchors[1].local.set(-w * 0.2, -H * 0.16, d * 0.22);
     hero.classList.add("is-3d");
+    loadedAt = clock.getElapsedTime();
     if (reduce) render(0);
   });
 
@@ -277,7 +320,7 @@ function init() {
     });
   }
 
-  const clock = new Clock();
+  let loadedAt = -1;
   let visible = true;
   new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }, { threshold: 0 }).observe(hero);
 
@@ -297,6 +340,12 @@ function init() {
     camera.lookAt(lookTarget);
 
     silkUniforms.uTime.value = t;
+    seamUniforms.uTime.value = t;
+    if (!reduce && loadedAt >= 0) {
+      const r = MathUtils.clamp((t - loadedAt - 0.8) / 3.2, 0, 1);
+      seamUniforms.uReveal.value = 1 - Math.pow(1 - r, 3);
+    }
+    seamUniforms.uGlow.value = scrollEased * 2.0;
     silkUniforms.uScroll.value = scrollEased;
     beamMat.uniforms.uTime.value = t;
     dustMat.uniforms.uTime.value = t;

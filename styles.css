@@ -87,7 +87,7 @@ main:focus { outline: none; }
   display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
   background: var(--gold); color: var(--ink-0); border: 0; cursor: pointer;
   font: 500 var(--t-xs)/1 var(--f-ui); letter-spacing: .2em; text-transform: uppercase;
-  padding: .95rem 1.35rem; position: relative; overflow: hidden;
+  padding: .95rem 1.35rem; position: relative; overflow: hidden; white-space: nowrap;
   transition: background .5s var(--ease), transform .5s var(--ease);
 }
 .btn-gold::after {
@@ -126,8 +126,9 @@ main:focus { outline: none; }
 .brand { display: inline-flex; align-items: center; gap: .7rem; color: var(--bone); }
 .brand-mark { width: 30px; height: 30px; color: var(--bone); }
 .brand-name { font-family: var(--f-display); font-size: 1.55rem; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; line-height: 1; }
-.nav-tag { font-size: .6875rem; letter-spacing: .24em; text-transform: uppercase; color: var(--bone-2); }
-.nav-links { margin-left: auto; display: flex; gap: 2.4rem; }
+.nav-tag { white-space: nowrap; font-size: .6875rem; letter-spacing: .24em; text-transform: uppercase; color: var(--bone-2); }
+.nav-links { margin-left: auto; display: flex; gap: clamp(1.4rem, 2vw, 2.4rem); }
+@media (max-width: 1320px) { .nav-tag { display: none; } }
 .nav-links a, .lang a {
   font-size: .75rem; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; color: var(--bone);
   position: relative; padding: .4rem 0;
@@ -363,7 +364,7 @@ main:focus { outline: none; }
    ========================================================================== */
 .footer { padding: 0 var(--gutter) 2.5rem; overflow: hidden; border-top: 1px solid var(--line); }
 .footer-giant {
-  font-family: var(--f-display); font-weight: 300; font-size: clamp(5rem, 22vw, 22rem); line-height: .85; letter-spacing: .02em; text-transform: uppercase; text-align: center;
+  font-family: var(--f-display); font-weight: 300; font-size: clamp(2.6rem, 11.6vw, 15rem); white-space: nowrap; line-height: .85; letter-spacing: .02em; text-transform: uppercase; text-align: center;
   margin: clamp(3rem, 6vw, 5rem) 0 2.5rem;
   background: linear-gradient(180deg, rgba(236,230,218,.9), rgba(236,230,218,.05) 85%); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
@@ -377,6 +378,39 @@ main:focus { outline: none; }
    Motion entrances (JS adds .is-ready to <html> when GSAP takes over)
    ========================================================================== */
 .js-motion [data-reveal] { opacity: 0; transform: translateY(20px); }
+
+/* ==========================================================================
+   COMMISSIONS (pinned, scrubbed horizontal track on desktop)
+   ========================================================================== */
+.commissions { border-top: 1px solid var(--line); overflow: hidden; }
+.comm-pin { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(2rem, 4vh, 3.5rem); padding: calc(var(--nav-h) + 3vh) 0 6vh; }
+.comm-head { padding: 0 var(--gutter); display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 3rem; }
+.comm-head .eyebrow { grid-column: 1 / -1; }
+.comm-note { color: var(--bone-3); font-size: var(--t-sm); letter-spacing: .04em; max-width: 26ch; text-align: right; }
+.comm-track { display: flex; gap: 0; padding: 0 var(--gutter); width: max-content; will-change: transform; }
+.comm {
+  position: relative; width: min(64vw, 940px); height: min(56vh, 520px); flex: none;
+  display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: clamp(2rem, 4vw, 4rem);
+  padding: clamp(2rem, 3vw, 3rem); border: 1px solid var(--line); overflow: hidden;
+  background: radial-gradient(70% 90% at 25% 50%, rgba(236,230,218,.035), transparent 70%);
+}
+.comm + .comm { border-left: 0; }
+.comm-n {
+  position: absolute; right: 1.5rem; bottom: -2.6rem; font-family: var(--f-display); font-style: italic; font-weight: 300;
+  font-size: clamp(9rem, 16vw, 15rem); line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(236,230,218,.09); pointer-events: none;
+}
+.comm-art { width: 100%; max-width: 330px; justify-self: center; fill: none; stroke: rgba(236,230,218,.5); stroke-width: .9; overflow: visible; }
+.comm-art .gold { stroke: var(--gold); stroke-width: 1.2; }
+.comm-art .dot { fill: var(--gold); stroke: none; }
+.comm-body { position: relative; }
+.comm-body h3 { font-family: var(--f-display); font-weight: 300; font-size: var(--t-xl); line-height: 1; margin: 1rem 0 1.1rem; }
+.comm-body > p:not(.offer-k) { color: var(--bone-2); max-width: 38ch; }
+.comm-body dl { margin: 2rem 0 0; display: grid; gap: .9rem; border-top: 1px solid var(--line); padding-top: 1.4rem; }
+.comm-body dl div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; align-items: baseline; }
+.comm-body dt { font-size: .6875rem; letter-spacing: .24em; text-transform: uppercase; color: var(--bone-3); }
+.comm-body dd { margin: 0; color: var(--bone); font-size: var(--t-sm); }
+.comm-progress { margin: 0 var(--gutter); height: 1px; background: var(--line); position: relative; }
+.comm-progress span { position: absolute; inset: 0; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); }
 
 /* ==========================================================================
    Responsive
@@ -404,6 +438,14 @@ main:focus { outline: none; }
   .seal-btn { width: 112px; height: 112px; bottom: 6%; }
   .seal-core { width: 66px; height: 66px; font-size: 1.15rem; }
   .intro { grid-template-columns: 1fr; }
+  .comm-pin { min-height: 0; padding: clamp(4rem, 10vw, 6rem) 0; }
+  .comm-head { grid-template-columns: 1fr; }
+  .comm-note { text-align: left; margin-top: 1rem; }
+  .comm-track { flex-direction: column; width: auto; gap: 0; }
+  .comm { width: auto; height: auto; grid-template-columns: 1fr; gap: 1.5rem; }
+  .comm + .comm { border-left: 1px solid var(--line); border-top: 0; }
+  .comm-art { max-width: 160px; justify-self: start; }
+  .comm-progress { display: none; }
   .seal { justify-self: start; }
   .cap { grid-template-columns: 3rem 1fr; gap: .8rem 1rem; padding: 2rem 0; }
   .cap p { grid-column: 2; }

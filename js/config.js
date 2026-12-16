@@ -5,7 +5,7 @@
    Guarantee lines are always visible. */
 window.VELOX_CONFIG = {
   /* Working name until the rename lands. Fills every [data-brand] element. */
-  brandName: "Atelier",
+  brandName: "Renaissance",
   calIntro: "https://cal.com/PLACEHOLDER/intro",
   calAudit: "https://cal.com/PLACEHOLDER/ai-audit",
   whatsapp: "https://wa.me/PLACEHOLDER",

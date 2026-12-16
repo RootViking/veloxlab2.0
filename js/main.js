@@ -149,13 +149,40 @@
     }
 
     /* Restrained reveals: opacity plus a short rise, once. */
-    gsap.utils.toArray(".section-head, .intro > *, .cap, .offer, .contact-intro, .form, .footer-grid").forEach(function (el) {
+    gsap.utils.toArray(".section-head:not(.comm-head), .intro > *, .cap, .offer, .contact-intro, .form, .footer-grid").forEach(function (el) {
       gsap.from(el, { y: 22, opacity: 0, duration: 1.4, ease: ease, scrollTrigger: { trigger: el, start: "top 85%", once: true } });
     });
     gsap.from(".footer-giant", { yPercent: 30, opacity: 0, duration: 2, ease: ease, scrollTrigger: { trigger: ".footer", start: "top 90%", once: true } });
 
     /* Vitruvian figure draws itself. */
     drawOn(".vitruvian rect, .vitruvian circle:not(.v-gold), .vitruvian line", ".intro", "top 75%", "top 25%");
+
+    /* Commissions: pin the section and scrub the track sideways. */
+    var commSection = document.querySelector(".commissions");
+    var track = document.querySelector(".comm-track");
+    if (commSection && track && window.matchMedia("(min-width: 861px)").matches) {
+      var distance = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
+      var slide = gsap.to(track, {
+        x: function () { return -distance(); }, ease: "none",
+        scrollTrigger: {
+          trigger: commSection, start: "top top", end: function () { return "+=" + distance(); },
+          pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
+          onUpdate: function (self) { gsap.set(".comm-progress span", { scaleX: self.progress }); }
+        }
+      });
+      gsap.utils.toArray(".comm").forEach(function (panel) {
+        var lines = panel.querySelectorAll(".comm-art circle:not(.dot), .comm-art rect, .comm-art line, .comm-art path");
+        lines.forEach(prepStroke);
+        gsap.to(lines, {
+          strokeDashoffset: 0, stagger: 0.05, ease: "power2.out",
+          scrollTrigger: { trigger: panel, containerAnimation: slide, start: "left 85%", end: "center 55%", scrub: 1 }
+        });
+        gsap.from(panel.querySelector(".comm-body"), {
+          opacity: 0, x: 40, ease: "expo.out",
+          scrollTrigger: { trigger: panel, containerAnimation: slide, start: "left 80%", end: "left 40%", scrub: 1 }
+        });
+      });
+    }
 
     /* Method: geometry drawn by scroll across the whole section; steps light up. */
     var method = document.querySelector(".method");

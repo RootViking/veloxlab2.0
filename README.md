@@ -1,8 +1,8 @@
-# Atelier (working name)
+# Renaissance (working name)
 
 Static site for an AI transformation and integration partner. HTML, CSS and vanilla scripts. The only build step is the 3D hero bundle.
 
-**Working name.** The brand is being renamed. "Atelier" is a stand-in. Change `brandName` in `js/config.js` to swap it in the nav, footer and privacy page. Then search-replace "Atelier" in the `<title>` and meta tags of `index.html`, `es/index.html` and `privacy.html`.
+**Working name.** The brand is being renamed. "Renaissance" is a stand-in, with "The AI Renaissance" as its tagline. Change `brandName` in `js/config.js` to swap it in the nav, footer and privacy page. Then search-replace "Renaissance" in the `<title>` and meta tags of `index.html`, `es/index.html` and `privacy.html`.
 
 ## Run locally
 
@@ -30,7 +30,8 @@ If WebGL is not available, the page still works. It shows the type, a soft CSS g
 - Colour: obsidian `#08080A`, bone `#ECE6DA`, one gold accent `#D6B26A`. Tokens are at the top of `styles.css`.
 - Type: Cormorant Garamond (display) and Jost (interface). Both are self-hosted in `assets/fonts/v2/` under the SIL Open Font License.
 - Motion: Lenis smooth scroll, GSAP + ScrollTrigger (both vendored in `assets/vendor/`), and one ease curve.
-  - Hero: the bust turns toward the cursor, and scrolling dollies the camera in.
+  - Hero: the bust turns toward the cursor, and scrolling dollies the camera in. Gold seams (kintsugi-style, with light pulsing along them) grow up the marble once it loads.
+  - Commissions: the section pins, and four example builds scroll sideways while their line drawings draw themselves. On mobile they stack.
   - Method: the geometry draws itself as you scroll.
   - Manifesto: the words light up with scroll position.
 - Bust model: Lee Perry-Smith head scan by Infinite-Realities, CC BY 3.0. It is credited in the footer. It stands in for a custom-made bust.
